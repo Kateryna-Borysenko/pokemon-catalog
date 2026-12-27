@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { Loader } from '../../components/Loader';
 import { NoResults } from '../../components/NoResults';
@@ -10,6 +10,7 @@ import { CatalogFilters } from './CatalogFilters';
 import { InfiniteScrollTrigger } from './InfiniteScrollTrigger';
 import styles from './PokemonCatalog.module.scss';
 import { PokemonCard } from './PokemonCard/PokemonCard';
+import { PokemonModal } from './PokemonModal/PokemonModal';
 import { CardSvgDefs } from './theme/CardSvgDefs';
 
 const NO_FILTERS: PokemonFilters = { name: '', type: null, generation: null };
@@ -18,10 +19,11 @@ const TYPING_PAUSE_MS = 300;
 
 interface PokemonResultsProps {
   filters: PokemonFilters;
+  onOpen: (id: number) => void;
   onReset: () => void;
 }
 
-const PokemonResults = ({ filters, onReset }: PokemonResultsProps) => {
+const PokemonResults = ({ filters, onOpen, onReset }: PokemonResultsProps) => {
   // `currentData` is empty while new filters load, so old cards never pass for new results.
   const {
     currentData: data,
@@ -69,11 +71,10 @@ const PokemonResults = ({ filters, onReset }: PokemonResultsProps) => {
 
   return (
     <>
-      <CardSvgDefs />
       <ul className={styles.grid} role="list">
         {pokemons.map((pokemon) => (
           <li key={pokemon.id} className={styles.item}>
-            <PokemonCard pokemon={pokemon} />
+            <PokemonCard pokemon={pokemon} onOpen={onOpen} />
           </li>
         ))}
       </ul>
@@ -99,6 +100,20 @@ export const PokemonCatalog = () => {
   const [appliedFilters, applyFilters] = useDebouncedValue(filters, TYPING_PAUSE_MS);
   const searchRef = useRef<HTMLInputElement>(null);
 
+  // The id stays after closing: the window still shows it while it fades out.
+  const [modal, setModal] = useState({ id: null as number | null, isOpen: false });
+  const openModal = useCallback((id: number) => setModal({ id, isOpen: true }), []);
+
+  const closeModal = () => {
+    setModal(({ id }) => ({ id, isOpen: false }));
+    // New results may have replaced the card that would get the focus back.
+    // The focus then stays in the window, which is still fading out.
+    const focused = document.activeElement;
+    if (focused === document.body || focused?.closest('dialog')) {
+      searchRef.current?.focus({ preventScroll: true });
+    }
+  };
+
   const applyNow = (next: PokemonFilters) => {
     setFilters(next);
     applyFilters(next);
@@ -119,7 +134,21 @@ export const PokemonCatalog = () => {
         onApply={applyNow}
         onReset={resetFilters}
       />
-      <PokemonResults filters={appliedFilters} onReset={resetFilters} />
+      <CardSvgDefs />
+      <PokemonResults
+        filters={appliedFilters}
+        onOpen={openModal}
+        onReset={resetFilters}
+      />
+      {/* Outside the results: loading and empty results must not remove an open window. */}
+      {modal.id !== null && (
+        <PokemonModal
+          pokemonId={modal.id}
+          isOpen={modal.isOpen}
+          onSelect={openModal}
+          onClose={closeModal}
+        />
+      )}
     </>
   );
 };

@@ -1,0 +1,174 @@
+.note {
+  text-align: center;
+}
+
+.evolution {
+  --gap: 20px;
+  // Three stages fit even into a 320px screen.
+  --step: min(66px, (100cqw - 2 * var(--gap)) / 3);
+  --row-gap: 34px;
+
+  container-type: inline-size;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @container (min-width: 380px) {
+    --step: 94px;
+    --gap: 40px;
+  }
+
+  &[data-fan] {
+    flex-direction: column;
+  }
+}
+
+.next {
+  position: relative;
+
+  [data-fan] > & {
+    width: 100%;
+  }
+}
+
+.branches {
+  position: relative;
+  display: grid;
+  // Equal rows keep the ends of the lines at the middle of the steps.
+  grid-auto-rows: 1fr;
+  row-gap: 12px;
+
+  [data-fan] > .next > & {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    row-gap: var(--row-gap);
+
+    @container (max-width: 379px) {
+      --step: calc(25cqw - 14px);
+    }
+  }
+}
+
+.connector {
+  flex: none;
+  align-self: stretch;
+  width: var(--gap);
+  height: auto;
+  min-height: 1px;
+  overflow: visible;
+
+  [data-fan] > & {
+    align-self: center;
+    width: 100%;
+    height: 34px;
+  }
+}
+
+.passage,
+.rowConnector {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.passage {
+  top: 0;
+  height: calc((100% - var(--row-gap)) / 2);
+}
+
+.rowConnector {
+  top: calc((100% - var(--row-gap)) / 2);
+  height: var(--row-gap);
+}
+
+.glow,
+.line {
+  vector-effect: non-scaling-stroke;
+}
+
+.glow {
+  stroke-width: 7;
+  stroke-opacity: 0.28;
+}
+
+.line {
+  stroke-width: 2;
+}
+
+.step {
+  flex: none;
+  // Every next stage is larger.
+  width: calc(var(--step) * (0.8 + var(--depth) * 0.2));
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--card-text-light);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+
+  &[aria-current] {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--card-text-light);
+    outline-offset: 3px;
+  }
+
+  [data-fan] > .next & {
+    width: calc(100% - 14px);
+  }
+}
+
+.portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 14%;
+  aspect-ratio: 1;
+}
+
+.figure {
+  position: absolute;
+  inset: 0 4% 8%;
+  z-index: 1;
+  transition: transform 0.25s ease;
+
+  @media (hover: hover) {
+    .step:not([aria-current]):hover & {
+      transform: translateY(-3%) scale(1.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.crystal {
+  position: absolute;
+  bottom: -14%;
+  left: 0;
+  width: 100%;
+
+  .step[aria-current] & {
+    filter: drop-shadow(0 0 8px var(--card-aura));
+  }
+}
+
+.name {
+  display: block;
+  // Long names may be a little wider than their step.
+  margin: 5px -10px 0;
+  font-size: clamp(11px, (var(--step) + 10px) * 1.6 / var(--word-length), 14px);
+
+  .step[aria-current] & {
+    color: var(--card-line);
+  }
+}

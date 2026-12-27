@@ -1,7 +1,7 @@
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import type { Pokemon } from '../../../services/pokeApi.types';
 import { formatName, formatNumber } from '../../../utils/formatPokemon';
-import { getCardTheme } from '../theme/typeThemes';
+import { getCardTheme, getCardVariables } from '../theme/typeThemes';
 import { CardBackground } from './CardBackground';
 import { CardFrame } from './CardFrame';
 import { CardStats } from './CardStats';
@@ -9,17 +9,17 @@ import styles from './PokemonCard.module.scss';
 import { PokemonImage } from './PokemonImage';
 import { TypePlate } from './TypePlate';
 
-export const PokemonCard = ({ pokemon }: { pokemon: Pokemon }) => {
+interface PokemonCardProps {
+  pokemon: Pokemon;
+  /** Without it the card is a picture that cannot be pressed. */
+  onOpen?: (id: number) => void;
+}
+
+export const PokemonCard = memo(({ pokemon, onOpen }: PokemonCardProps) => {
   const theme = getCardTheme(pokemon.types[0]);
   const name = formatName(pokemon.name);
   const cssVariables = {
-    '--card-glow': theme.background.glow,
-    '--card-mid': theme.background.mid,
-    '--card-edge': theme.background.edge,
-    '--card-line': theme.line,
-    '--card-text-light': theme.text.light,
-    '--card-text-dark': theme.text.dark,
-    '--card-aura': theme.aura,
+    ...getCardVariables(theme),
     '--name-length': name.length,
   } as CSSProperties;
 
@@ -38,6 +38,20 @@ export const PokemonCard = ({ pokemon }: { pokemon: Pokemon }) => {
           <CardStats heightM={pokemon.heightM} weightKg={pokemon.weightKg} />
         </div>
       </div>
+      {onOpen && (
+        <button
+          type="button"
+          className={styles.open}
+          aria-label={`${name}, view details`}
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            // Safari does not focus a pressed button, and the window returns focus here.
+            event.currentTarget.focus({ preventScroll: true });
+            onOpen(pokemon.id);
+          }}
+        />
+      )}
     </article>
   );
-};
+});
+PokemonCard.displayName = 'PokemonCard';

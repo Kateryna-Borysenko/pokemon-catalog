@@ -1,0 +1,102 @@
+@use '../../../styles/breakpoints' as *;
+
+.dialog {
+  // The window is dark in both themes, so shared components take its colours inside.
+  --color-text: var(--card-text-light);
+  --color-accent: var(--card-line);
+  --color-page: var(--card-plate);
+
+  width: min(1080px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--card-text-light);
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  filter: drop-shadow(var(--modal-shadow));
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 0.2s ease,
+    scale 0.2s ease,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+
+  &::backdrop {
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    scale: 1;
+
+    &::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+
+      &::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog::backdrop {
+    transition: none;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  @include from($tablet) {
+    top: 20px;
+    right: 20px;
+  }
+
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  svg {
+    width: 36px;
+    height: 36px;
+    fill: var(--card-plate);
+    stroke: var(--card-line);
+    stroke-width: 2;
+  }
+
+  &:hover svg {
+    fill: var(--card-mid);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--card-text-light);
+    outline-offset: -2px;
+  }
+}

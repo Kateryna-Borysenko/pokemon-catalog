@@ -7,13 +7,20 @@
   aspect-ratio: 1;
   object-fit: contain;
 
+  &[data-fill] {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   // Hides the partly downloaded picture behind the spinning ball.
   &[data-loading] {
     opacity: 0;
   }
 }
 
-.loader {
+.loader,
+.fillLoader {
   position: absolute;
   top: 40.8%;
   left: 41%;
@@ -23,6 +30,12 @@
   animation:
     spin 1.1s linear infinite,
     appear 0.2s 0.15s backwards;
+}
+
+.fillLoader {
+  inset: 37%;
+  width: 26%;
+  height: 26%;
 }
 
 @keyframes spin {
@@ -38,7 +51,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader {
+  .loader,
+  .fillLoader {
     animation: appear 0.2s 0.15s backwards;
   }
 }

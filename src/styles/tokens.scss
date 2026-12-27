@@ -23,7 +23,11 @@
   --glow-inset: 2%;
   --glow-max-lightness: 1;
   --glow-min-chroma: 0;
-  --glow-opacity: 0.55;
+  --glow-opacity: 0.42;
+
+  /* The page behind the modal window. */
+  --modal-backdrop: rgb(0 0 0 / 0.82);
+  --modal-shadow: 0 0 40px rgb(0 0 0 / 0.8);
 
   /* Lit edges of the relief: warm light on dark paper. */
   --page-texture: #{paper(
@@ -74,8 +78,11 @@
   --logo-contour: 15px;
 
   --card-shadow: 0 6px 18px 2px rgb(74 48 16 / 0.4);
-  --glow-inset: 0;
+  --glow-inset: 1%;
   --glow-max-lightness: 0.66;
   --glow-min-chroma: 0.14;
-  --glow-opacity: 0.9;
+  --glow-opacity: 0.7;
+
+  --modal-backdrop: rgb(74 52 24 / 0.62);
+  --modal-shadow: 0 12px 40px rgb(50 30 8 / 0.55);
 }

@@ -21,7 +21,7 @@
       );
     }
 
-    filter: blur(18px);
+    filter: blur(12px);
     opacity: 0;
     transition: opacity 0.35s ease;
   }
@@ -81,6 +81,22 @@
   background: linear-gradient(var(--card-text-light) 35%, var(--card-text-dark) 85%);
   background-clip: text;
   color: transparent;
+}
+
+// Covers the whole card, so the approved markup and look of the card stay as they are.
+.open {
+  position: absolute;
+  inset: 2%;
+  padding: 0;
+  border: 0;
+  border-radius: 8%;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+  }
 }
 
 @media (hover: hover) {

@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 export type CardThemeId =
   | 'fire'
   | 'water'
@@ -369,3 +371,15 @@ const neutralTheme = themesById.get('neutral')!;
 /** Types without their own design (for example "stellar") get the neutral theme. */
 export const getCardTheme = (primaryType: string | undefined): CardTheme =>
   themesById.get(primaryType ?? '') ?? neutralTheme;
+
+/** Colours of a theme for the stylesheets of the card and of the modal window. */
+export const getCardVariables = (theme: CardTheme) =>
+  ({
+    '--card-glow': theme.background.glow,
+    '--card-mid': theme.background.mid,
+    '--card-edge': theme.background.edge,
+    '--card-line': theme.line,
+    '--card-text-light': theme.text.light,
+    '--card-text-dark': theme.text.dark,
+    '--card-aura': theme.aura,
+  }) as CSSProperties;

@@ -9,6 +9,11 @@ html {
   scroll-padding: calc(var(--header-height) + 12px) 0 calc(var(--footer-height) + 12px);
   // Short search results have no scrollbar; the page must not shift sideways then.
   scrollbar-gutter: stable;
+
+  // The page keeps its place under an open modal window.
+  &:has(dialog:modal) {
+    overflow: hidden;
+  }
 }
 
 body {

@@ -19,3 +19,10 @@ export const matchesName = (name: string, text: string) => {
   const key = toSearchKey(text);
   return text === '' || (key !== '' && toSearchKey(name).includes(key));
 };
+
+/** Old game texts contain form feeds, soft hyphens and line breaks of the game screen. */
+export const cleanText = (text: string) =>
+  text
+    .replace(/\u00ad\s*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();

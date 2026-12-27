@@ -5,9 +5,11 @@ import styles from './PokemonImage.module.scss';
 interface PokemonImageProps {
   src: string | null;
   alt: string;
+  /** Takes the whole parent instead of the place of the figure on a card. */
+  fill?: boolean;
 }
 
-export const PokemonImage = ({ src, alt }: PokemonImageProps) => {
+export const PokemonImage = ({ src, alt, fill }: PokemonImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
 
@@ -15,6 +17,7 @@ export const PokemonImage = ({ src, alt }: PokemonImageProps) => {
     return (
       <svg
         className={styles.image}
+        data-fill={fill}
         viewBox="0 0 100 100"
         role="img"
         aria-label={`${alt}: image unavailable`}
@@ -29,9 +32,10 @@ export const PokemonImage = ({ src, alt }: PokemonImageProps) => {
 
   return (
     <>
-      {!isLoaded && <Pokeball className={styles.loader} />}
+      {!isLoaded && <Pokeball className={fill ? styles.fillLoader : styles.loader} />}
       <img
         className={styles.image}
+        data-fill={fill}
         data-loading={!isLoaded || undefined}
         src={src}
         alt={alt}

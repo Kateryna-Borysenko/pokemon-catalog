@@ -1,0 +1,40 @@
+/// Cut corners of a constant size: the shape never stretches with the element.
+@mixin chamfer($size) {
+  clip-path: polygon(
+    $size 0,
+    calc(100% - $size) 0,
+    100% $size,
+    100% calc(100% - $size),
+    calc(100% - $size) 100%,
+    $size 100%,
+    0 calc(100% - $size),
+    0 $size
+  );
+}
+
+/// Two layers under the content of the element: a border and a fill with cut corners.
+@mixin chamfered-box($size, $width, $border, $fill) {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    @include chamfer($size);
+    z-index: -2;
+    inset: 0;
+    background: $border;
+  }
+
+  &::after {
+    @include chamfer($size - $width * 0.4);
+    inset: $width;
+    background: $fill;
+  }
+}

@@ -1,0 +1,104 @@
+@use '../../../styles/breakpoints' as *;
+@use './chamfer' as *;
+
+.album {
+  @include chamfered-box(
+    14px,
+    2px,
+    var(--metal-base),
+    linear-gradient(
+      90deg,
+      var(--metal-deep),
+      var(--metal-shade) 49%,
+      #000 50%,
+      var(--metal-shade) 51%,
+      var(--metal-deep)
+    )
+  );
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px;
+
+  @include from($tablet) {
+    padding: 14px;
+  }
+}
+
+.spread {
+  display: grid;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--card-plate);
+  scrollbar-color: var(--card-line) transparent;
+  scrollbar-width: thin;
+
+  &:focus-visible {
+    outline: 2px solid var(--card-text-light);
+    outline-offset: -4px;
+  }
+
+  @include from($laptop) {
+    grid-template-columns: 1fr 1fr;
+    // The fold between the pages.
+    background:
+      linear-gradient(90deg, transparent 44%, rgb(0 0 0 / 0.7) 50%, transparent 56%),
+      var(--card-plate);
+  }
+}
+
+.cardPage {
+  min-width: 0;
+  padding: 20px 12px 8px;
+
+  @include from($laptop) {
+    padding: 20px 52px 20px 28px;
+
+    // On a lower screen the card does not fit, so the page scrolls with the data.
+    @media (min-height: 560px) {
+      position: sticky;
+      top: 0;
+      display: grid;
+      align-items: center;
+      max-height: calc(100dvh - 76px);
+    }
+  }
+}
+
+.cardColumn {
+  width: min(100%, 420px);
+  margin: 0 auto;
+
+  @include from($laptop) {
+    // The card and the tiles under it fit the height of the screen without scrolling.
+    width: clamp(220px, (100dvh - 210px) * 0.667, min(100%, 420px));
+  }
+}
+
+.facts {
+  // The metal of the card starts at 2.4% of its width: the tiles share its edges.
+  margin: 14px 2.4% 0;
+}
+
+.dataPage {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  min-width: 0;
+  padding: 20px 12px 28px;
+
+  @include from($tablet) {
+    padding-inline: 24px;
+  }
+
+  @include from($laptop) {
+    padding: 28px 40px 28px 48px;
+
+    // Room for the close button.
+    > :first-child {
+      padding-right: 22px;
+    }
+  }
+}
