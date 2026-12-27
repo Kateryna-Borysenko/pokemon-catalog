@@ -1,0 +1,70 @@
+.button {
+  flex: none;
+  padding: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text);
+  }
+
+  span {
+    display: block;
+  }
+}
+
+.cubone {
+  display: block;
+  height: 44px;
+}
+
+.arm {
+  // The shoulder, in the coordinates of the drawing.
+  transform-origin: 104px 158px;
+  animation: swing 2.4s ease-in-out infinite;
+}
+
+.jump {
+  transform-origin: 50% 100%;
+  animation: jump 0.7s ease-out;
+}
+
+@keyframes swing {
+  0%,
+  75%,
+  100% {
+    transform: none;
+  }
+
+  20%,
+  55% {
+    transform: rotate(72deg);
+  }
+
+  38% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes jump {
+  15% {
+    transform: scale(1.1, 0.84);
+  }
+
+  45% {
+    transform: translateY(-14px) scale(0.96, 1.05);
+  }
+
+  75% {
+    transform: scale(1.06, 0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arm,
+  .jump {
+    animation: none;
+  }
+}

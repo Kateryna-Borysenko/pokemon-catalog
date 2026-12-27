@@ -7,6 +7,8 @@
 html {
   // Keeps focused elements clear of the sticky bars.
   scroll-padding: calc(var(--header-height) + 12px) 0 calc(var(--footer-height) + 12px);
+  // Short search results have no scrollbar; the page must not shift sideways then.
+  scrollbar-gutter: stable;
 }
 
 body {

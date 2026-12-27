@@ -3,9 +3,16 @@ export interface NamedApiResource {
   url: string;
 }
 
-export interface PokemonListResponse {
-  next: string | null;
+export interface SpeciesListResponse {
   results: NamedApiResource[];
+}
+
+export interface TypeResponse {
+  pokemon: { pokemon: NamedApiResource }[];
+}
+
+export interface GenerationResponse {
+  pokemon_species: NamedApiResource[];
 }
 
 /** Only the fields of the PokeAPI response that the catalog reads. */
@@ -28,7 +35,19 @@ export interface Pokemon {
   imageUrl: string | null;
 }
 
+export interface PokemonSpecies {
+  id: number;
+  name: string;
+}
+
 export interface PokemonPage {
   items: Pokemon[];
   nextOffset: number | null;
+}
+
+/** Search criteria of the catalog; all of them apply together. */
+export interface PokemonFilters {
+  name: string;
+  type: string | null;
+  generation: number | null;
 }

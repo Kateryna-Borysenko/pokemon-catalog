@@ -6,3 +6,16 @@ export const formatName = (slug: string) =>
     .split('-')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
+
+/** Keeps only letters and digits, so "Mr. Mime", "mr mime" and "mr-mime" are equal. */
+export const toSearchKey = (text: string) =>
+  text
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, '');
+
+/** Empty text matches every name; text without letters and digits, such as "!!!", none. */
+export const matchesName = (name: string, text: string) => {
+  const key = toSearchKey(text);
+  return text === '' || (key !== '' && toSearchKey(name).includes(key));
+};
