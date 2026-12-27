@@ -1,5 +1,6 @@
 import styles from './Header.module.scss';
 import { Pokeball } from './Pokeball';
+import { ThemeToggle } from './ThemeToggle';
 import { Wordmark } from './Wordmark';
 
 export const Header = () => (
@@ -9,6 +10,7 @@ export const Header = () => (
       <h1 className={styles.title}>
         <Wordmark className={styles.wordmark} />
       </h1>
+      <ThemeToggle />
     </div>
   </header>
 );

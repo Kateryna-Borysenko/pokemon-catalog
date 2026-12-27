@@ -9,6 +9,21 @@
     />
     <meta name="theme-color" content="#121214" />
     <meta name="description" content="A collectible-card style catalog of Pokémon." />
+    <script>
+      // Runs before the first paint, so the page never flashes in the other theme.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {
+          // The storage is blocked: use the system theme.
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>Pokémon Catalog</title>
   </head>
   <body>

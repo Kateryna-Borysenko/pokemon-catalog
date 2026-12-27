@@ -1,5 +1,11 @@
 @use './breakpoints' as *;
 
+/// Old paper: soft stains under a fine relief. A picture inside the CSS, no request.
+/// Both themes share the drawing; the colour matrices give it the colours of the theme.
+@function paper($stains, $relief) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='s' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='#{$stains}'/%3E%3C/filter%3E%3Cfilter id='r' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2.2' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='#{$relief}'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23s)'/%3E%3Crect width='640' height='640' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+
 :root {
   color-scheme: dark;
 
@@ -10,6 +16,24 @@
 
   --color-bar: #18181b;
   --color-border: rgb(201 163 91 / 0.35);
+
+  /* Lifts the cards off a light page; a dark page needs no shadow. */
+  --card-shadow: none;
+  /* Glow of a card on hover. */
+  --glow-inset: 2%;
+  --glow-max-lightness: 1;
+  --glow-min-chroma: 0;
+  --glow-opacity: 0.55;
+
+  /* Lit edges of the relief: warm light on dark paper. */
+  --page-texture: #{paper(
+      '0 0 0 0 .79 0 0 0 0 .6 0 0 0 0 .32 .15 0 0 0 -.07',
+      '0 0 0 0 .95 0 0 0 0 .84 0 0 0 0 .68 .4 0 0 0 -.325'
+    )};
+
+  /* The dark parts of the logo: what they leave uncovered is its gold contour. */
+  --logo-ball-dark: 47.3px;
+  --logo-contour: 13px;
 
   --content-width: 2670px;
   /* Side space of the page: grows with the window, never narrower than the notch area. */
@@ -27,4 +51,31 @@
   @include from($tablet) {
     --header-height: 72px;
   }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-page: #efe4cd;
+  --color-page-glow: #fbf6ea;
+  --color-text: #2e2114;
+  --color-accent: #7a5620;
+
+  --color-bar: #f8f1e0;
+  --color-border: rgb(122 86 32 / 0.35);
+
+  /* Shadows of the relief: brown on light paper. */
+  --page-texture: #{paper(
+      '0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .12 .9 0 0 0 -.36',
+      '0 0 0 0 .36 0 0 0 0 .22 0 0 0 0 .06 -.7 0 0 0 .61'
+    )};
+  /* Gold is weaker next to a light colour, so the contour of the logo is wider. */
+  --logo-ball-dark: 45.6px;
+  --logo-contour: 15px;
+
+  --card-shadow: 0 6px 18px 2px rgb(74 48 16 / 0.4);
+  --glow-inset: 0;
+  --glow-max-lightness: 0.66;
+  --glow-min-chroma: 0.14;
+  --glow-opacity: 0.9;
 }

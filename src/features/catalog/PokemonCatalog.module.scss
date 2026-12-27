@@ -41,9 +41,13 @@
 
 .item {
   aspect-ratio: 2 / 3;
-  // Skips rendering of off-screen cards; the margin keeps the hover glow visible.
-  content-visibility: auto;
-  overflow-clip-margin: 40px;
+
+  // Skips rendering of off-screen cards. The margin keeps the shadow and the hover glow
+  // visible; browsers without it would cut them off, so they render all the cards.
+  @supports (overflow-clip-margin: 40px) {
+    content-visibility: auto;
+    overflow-clip-margin: 40px;
+  }
 }
 
 .status {

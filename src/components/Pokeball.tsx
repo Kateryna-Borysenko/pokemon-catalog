@@ -24,7 +24,13 @@ export const Pokeball = ({ className }: { className?: string }) => {
       </defs>
       {/* The rim is as thin as the gold contour of the wordmark. */}
       <circle cx="50" cy="50" r="49" fill={`url(#${id}-rim)`} />
-      <circle cx="50" cy="50" r="47.3" fill="#141416" />
+      <circle
+        cx="50"
+        cy="50"
+        r="47.3"
+        fill="#141416"
+        style={{ r: 'var(--logo-ball-dark)' }}
+      />
       <path
         d="M7.2 46A43 43 0 0 1 92.8 46H67A17.5 17.5 0 0 0 33 46Z"
         fill={`url(#${id}-red)`}

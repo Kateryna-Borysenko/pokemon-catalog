@@ -8,9 +8,19 @@
   &::before {
     content: '';
     position: absolute;
-    inset: 2%;
+    inset: var(--glow-inset);
     border-radius: 12%;
     background: var(--card-aura);
+
+    // On a light page a pale glow is invisible and a grey one looks like a shadow, so the
+    // light theme makes them darker and richer. The hue of the type stays.
+    @supports (color: oklch(from red l c h)) {
+      background: oklch(
+        from var(--card-aura) min(l, var(--glow-max-lightness))
+          max(c, var(--glow-min-chroma)) h
+      );
+    }
+
     filter: blur(18px);
     opacity: 0;
     transition: opacity 0.35s ease;
@@ -20,6 +30,15 @@
 .body {
   position: absolute;
   inset: 0;
+
+  // Hidden under the frame: only its shadow is visible around the card.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3%;
+    border-radius: 12%;
+    box-shadow: var(--card-shadow);
+  }
 }
 
 // The only layer that moves on hover: the frame and the text stay still.
@@ -67,7 +86,7 @@
 @media (hover: hover) {
   .card:hover {
     &::before {
-      opacity: 0.55;
+      opacity: var(--glow-opacity);
     }
 
     .figure {

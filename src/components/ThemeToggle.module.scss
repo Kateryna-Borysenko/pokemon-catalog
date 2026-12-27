@@ -1,0 +1,68 @@
+.button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text);
+  }
+}
+
+// Both icons lie in the same cell and replace each other.
+.icon {
+  grid-area: 1 / 1;
+  width: 36px;
+  height: 36px;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+
+  &[data-active='false'] {
+    transform: rotate(-90deg) scale(0.5);
+    opacity: 0;
+  }
+
+  svg {
+    display: block;
+    // Transparent at first, so that the glow fades in as on the cards.
+    filter: drop-shadow(0 0 0 transparent);
+    transition:
+      transform 0.35s ease,
+      filter 0.35s ease;
+  }
+}
+
+.sun {
+  --glow: #f0a000;
+}
+
+.moon {
+  --glow: #49aef5;
+}
+
+// Same reaction as on the cards: a glow around the shape and a slightly larger picture.
+@media (hover: hover) {
+  .button:hover svg {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 7px var(--glow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .icon svg {
+    transition: none;
+  }
+
+  .button:hover svg {
+    transform: none;
+  }
+}

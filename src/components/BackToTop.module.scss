@@ -1,0 +1,64 @@
+.firstScreen {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+.button {
+  --size: 48px;
+
+  position: fixed;
+  // Centred in the side space of the page when it is wide enough.
+  right: max(
+    12px,
+    env(safe-area-inset-right),
+    calc((var(--page-gutter) - var(--size)) / 2)
+  );
+  bottom: calc(var(--footer-height) + 16px);
+  z-index: 9;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    visibility 0.25s;
+
+  &[data-visible='false'] {
+    transform: translateY(12px);
+    opacity: 0;
+    // Also takes the button out of the keyboard order.
+    visibility: hidden;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text);
+  }
+
+  svg {
+    display: block;
+    // Transparent at first, so that the glow fades in as on the cards.
+    filter: drop-shadow(0 0 0 transparent);
+    transition: filter 0.35s ease;
+  }
+}
+
+@media (hover: hover) {
+  // Same glow as the moon on the theme button.
+  .button:hover svg {
+    filter: drop-shadow(0 0 7px #49aef5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button svg {
+    transition: none;
+  }
+}

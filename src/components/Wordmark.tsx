@@ -109,7 +109,11 @@ export const Wordmark = ({ className }: { className?: string }) => {
       </defs>
       {/* Back to front: gold contour, blue outline, letters. */}
       <g fontFamily="'Luckiest Guy', sans-serif" strokeLinejoin="round">
-        <g fill="none" stroke={`url(#${id}-contour)`} strokeWidth="13">
+        <g
+          fill="none"
+          stroke={`url(#${id}-contour)`}
+          style={{ strokeWidth: 'var(--logo-contour)' }}
+        >
           <Words />
         </g>
         <g fill="none" stroke={`url(#${id}-outline)`} strokeWidth="10">
