@@ -1,0 +1,32 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.ball {
+  width: 56px;
+  height: 56px;
+  animation: spin 1.1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}

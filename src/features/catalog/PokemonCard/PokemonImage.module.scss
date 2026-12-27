@@ -1,0 +1,52 @@
+.image {
+  position: absolute;
+  top: 23.5%;
+  left: 15%;
+  width: 70%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+
+  // Hides the partly downloaded picture behind the spinning ball.
+  &[data-loading] {
+    opacity: 0;
+  }
+}
+
+.loader {
+  position: absolute;
+  top: 40.8%;
+  left: 41%;
+  width: 18%;
+  height: 12%;
+  // Appears with a delay, so it does not flash when the image comes from the cache.
+  animation:
+    spin 1.1s linear infinite,
+    appear 0.2s 0.15s backwards;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: appear 0.2s 0.15s backwards;
+  }
+}
+
+.placeholder {
+  fill: var(--card-edge);
+  fill-opacity: 0.55;
+  stroke: var(--card-line);
+  stroke-linejoin: round;
+  stroke-width: 1;
+}

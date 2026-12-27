@@ -1,0 +1,18 @@
+import '@fontsource-variable/inter';
+import '@fontsource-variable/lora';
+import '@fontsource/luckiest-guy';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import App from './App';
+import { store } from './app/store';
+import './styles/tokens.scss';
+import './styles/global.scss';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Provider store={store}>
+      <App />
+    </Provider>
+  </StrictMode>,
+);

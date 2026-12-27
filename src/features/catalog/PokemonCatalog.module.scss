@@ -1,0 +1,55 @@
+@use '../../styles/breakpoints' as *;
+
+.placeholder {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 24px var(--page-gutter);
+
+  @include from($tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 32px;
+  }
+
+  @include from($laptop) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include from($desktop) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include from($wide) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  @include from($ultrawide) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-block: 24px;
+  }
+}
+
+.item {
+  aspect-ratio: 2 / 3;
+  // Skips rendering of off-screen cards; the margin keeps the hover glow visible.
+  content-visibility: auto;
+  overflow-clip-margin: 40px;
+}
+
+.status {
+  display: grid;
+  place-items: center;
+  // Reserved height: the page does not jump when the loader appears.
+  min-height: 140px;
+  padding-bottom: 24px;
+}

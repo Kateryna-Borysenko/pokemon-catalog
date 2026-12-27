@@ -1,0 +1,28 @@
+@use '../styles/breakpoints' as *;
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2.5vw, 12px);
+  height: var(--footer-height);
+  padding: 0 8px env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bar);
+  // Shrinks slightly on 320px screens so that the text stays on one line.
+  font-size: clamp(11.5px, 3.6vw, 13px);
+  white-space: nowrap;
+
+  @include short-screen {
+    position: static;
+  }
+}
+
+.ball {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}

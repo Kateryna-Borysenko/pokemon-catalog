@@ -1,0 +1,27 @@
+.stats {
+  position: absolute;
+  top: 83.1%;
+  left: 16%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  width: 68.5%;
+  height: 6.1%;
+  margin: 0;
+  font-size: 4cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22em;
+  white-space: nowrap;
+
+  dd {
+    margin: 0;
+  }
+}

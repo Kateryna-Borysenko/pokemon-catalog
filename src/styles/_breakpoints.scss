@@ -1,0 +1,18 @@
+$tablet: 600px;
+$laptop: 900px;
+$desktop: 1360px;
+$wide: 1800px;
+$ultrawide: 2400px;
+
+@mixin from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+/// Phones in landscape: sticky bars would leave too little room for the cards.
+@mixin short-screen {
+  @media (max-height: 480px) {
+    @content;
+  }
+}

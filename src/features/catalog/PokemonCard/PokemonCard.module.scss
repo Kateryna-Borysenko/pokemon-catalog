@@ -1,0 +1,88 @@
+.card {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 2 / 3;
+  font-family: var(--font-display);
+
+  // Frame glow: painted once, only its opacity is animated.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 2%;
+    border-radius: 12%;
+    background: var(--card-aura);
+    filter: blur(18px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+}
+
+// The only layer that moves on hover: the frame and the text stay still.
+.figure {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.35s ease;
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  color: var(--card-text-light);
+}
+
+.number,
+.name {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.number {
+  top: 8.2%;
+  color: var(--card-text-dark);
+  font-size: 3.8cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.name {
+  top: 9.9%;
+  // Long names shrink so that they always fit into the plate.
+  font-size: min(7.5cqw, 82cqw / var(--name-length));
+  font-weight: 600;
+  line-height: 1.25;
+  background: linear-gradient(var(--card-text-light) 35%, var(--card-text-dark) 85%);
+  background-clip: text;
+  color: transparent;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    &::before {
+      opacity: 0.55;
+    }
+
+    .figure {
+      transform: translateY(-1.2%) scale(1.05);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .figure {
+    transition: none;
+  }
+
+  .card:hover .figure {
+    transform: none;
+  }
+}

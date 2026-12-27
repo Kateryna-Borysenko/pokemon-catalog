@@ -1,0 +1,24 @@
+.plate {
+  position: absolute;
+  top: 75%;
+  left: 28%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  width: 44%;
+  height: 7.1%;
+  font-size: 5.4cqw;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+
+  &[data-multiple] {
+    font-size: 4.5cqw;
+  }
+}
+
+.separator {
+  color: var(--card-line);
+  font-size: 0.75em;
+}
