@@ -1,5 +1,7 @@
 # Notes
 
+Опублікований проєкт: [Pokémon Catalog](https://kateryna-borysenko.github.io/pokemon-catalog/)
+
 ## Feature 1
 
 ### Prompt
