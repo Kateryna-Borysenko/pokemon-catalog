@@ -11,6 +11,7 @@ import styles from './PokemonModal.module.scss';
 interface PokemonModalProps {
   pokemonId: number;
   isOpen: boolean;
+  openedByKeyboard: boolean;
   onSelect: (id: number) => void;
   onClose: () => void;
 }
@@ -18,6 +19,7 @@ interface PokemonModalProps {
 export const PokemonModal = ({
   pokemonId,
   isOpen,
+  openedByKeyboard,
   onSelect,
   onClose,
 }: PokemonModalProps) => {
@@ -36,9 +38,12 @@ export const PokemonModal = ({
     const dialog = dialogRef.current;
     if (!isOpen || !dialog || dialog.open) return;
     dialog.showModal();
+    // The browser focuses the close button. After a click or a tap its outline is only
+    // noise, so the window itself takes the focus; Tab still goes to the button first.
+    if (!openedByKeyboard) dialog.focus({ preventScroll: true });
     // The window keeps the scroll position of the Pokémon that was open before.
     scrollerRef.current?.scrollTo({ top: 0 });
-  }, [isOpen]);
+  }, [isOpen, openedByKeyboard]);
 
   const isOutside = ({ target }: MouseEvent) => target === dialogRef.current;
 
@@ -54,6 +59,7 @@ export const PokemonModal = ({
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      tabIndex={-1}
       style={getModalVariables(getCardTheme(pokemon?.types[0]))}
       aria-label={pokemon ? formatName(pokemon.name) : 'Pokémon details'}
       onClose={onClose}

@@ -12,7 +12,7 @@ import { TypePlate } from './TypePlate';
 interface PokemonCardProps {
   pokemon: Pokemon;
   /** Without it the card is a picture that cannot be pressed. */
-  onOpen?: (id: number) => void;
+  onOpen?: (id: number, byKeyboard: boolean) => void;
 }
 
 export const PokemonCard = memo(({ pokemon, onOpen }: PokemonCardProps) => {
@@ -47,7 +47,8 @@ export const PokemonCard = memo(({ pokemon, onOpen }: PokemonCardProps) => {
           onClick={(event) => {
             // Safari does not focus a pressed button, and the window returns focus here.
             event.currentTarget.focus({ preventScroll: true });
-            onOpen(pokemon.id);
+            // A click made by Enter or Space has no click count.
+            onOpen(pokemon.id, event.detail === 0);
           }}
         />
       )}

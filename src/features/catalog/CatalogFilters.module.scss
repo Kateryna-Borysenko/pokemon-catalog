@@ -179,6 +179,8 @@
 
 select.control {
   padding-right: calc(var(--side-space) + 10px);
+  // WebKit clips the text of a select to its line: y, p and g need the extra height.
+  line-height: 1.5;
   cursor: pointer;
 
   option {

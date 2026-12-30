@@ -19,7 +19,7 @@ const TYPING_PAUSE_MS = 300;
 
 interface PokemonResultsProps {
   filters: PokemonFilters;
-  onOpen: (id: number) => void;
+  onOpen: (id: number, byKeyboard: boolean) => void;
   onReset: () => void;
 }
 
@@ -101,11 +101,19 @@ export const PokemonCatalog = () => {
   const searchRef = useRef<HTMLInputElement>(null);
 
   // The id stays after closing: the window still shows it while it fades out.
-  const [modal, setModal] = useState({ id: null as number | null, isOpen: false });
-  const openModal = useCallback((id: number) => setModal({ id, isOpen: true }), []);
+  const [modal, setModal] = useState({
+    id: null as number | null,
+    isOpen: false,
+    byKeyboard: false,
+  });
+  const openModal = useCallback(
+    (id: number, byKeyboard: boolean) => setModal({ id, isOpen: true, byKeyboard }),
+    [],
+  );
+  const selectInModal = (id: number) => setModal((current) => ({ ...current, id }));
 
   const closeModal = () => {
-    setModal(({ id }) => ({ id, isOpen: false }));
+    setModal((current) => ({ ...current, isOpen: false }));
     // New results may have replaced the card that would get the focus back.
     // The focus then stays in the window, which is still fading out.
     const focused = document.activeElement;
@@ -145,7 +153,8 @@ export const PokemonCatalog = () => {
         <PokemonModal
           pokemonId={modal.id}
           isOpen={modal.isOpen}
-          onSelect={openModal}
+          openedByKeyboard={modal.byKeyboard}
+          onSelect={selectInModal}
           onClose={closeModal}
         />
       )}

@@ -3,45 +3,46 @@ import { useId } from 'react';
 interface Letter {
   char: string;
   size: number;
+  /** Set for every letter: WebKit does not fit nested tspans to a `textLength`. */
+  x: number;
   /** Baseline position: the letters follow a slight arc. */
   y: number;
   rotate: number;
 }
 
-const letter = (char: string, size: number, y: number, rotate: number): Letter => ({
+const letter = (
+  char: string,
+  size: number,
+  x: number,
+  y: number,
+  rotate: number,
+): Letter => ({
   char,
   size,
+  x,
   y,
   rotate,
 });
 
-const WORDS: { x: number; width: number; letters: Letter[] }[] = [
-  {
-    x: 12,
-    width: 246,
-    letters: [
-      letter('P', 74, 78, -7),
-      letter('O', 56, 73, -4),
-      letter('K', 62, 72, 3),
-      letter('É', 56, 70, -5),
-      letter('M', 62, 69, 2),
-      letter('O', 54, 68, -3),
-      letter('N', 64, 69, 4),
-    ],
-  },
-  {
-    x: 290,
-    width: 238,
-    letters: [
-      letter('C', 66, 69, -4),
-      letter('A', 56, 68, 3),
-      letter('T', 58, 69, -4),
-      letter('A', 56, 70, 3),
-      letter('L', 58, 72, -3),
-      letter('O', 54, 73, 4),
-      letter('G', 64, 78, 6),
-    ],
-  },
+const WORDS: Letter[][] = [
+  [
+    letter('P', 74, 12, 78, -7),
+    letter('O', 56, 51.54, 73, -4),
+    letter('K', 62, 82.72, 72, 3),
+    letter('É', 56, 116.26, 70, -5),
+    letter('M', 62, 138.56, 69, 2),
+    letter('O', 54, 183.04, 68, -3),
+    letter('N', 64, 212.94, 69, 4),
+  ],
+  [
+    letter('C', 66, 290, 69, -4),
+    letter('A', 56, 324.25, 68, 3),
+    letter('T', 58, 359.57, 69, -4),
+    letter('A', 56, 391.35, 70, 3),
+    letter('L', 58, 426.68, 72, -3),
+    letter('O', 54, 453.17, 73, 4),
+    letter('G', 64, 487.89, 78, 6),
+  ],
 ];
 
 type Gradient = [offset: number, color: string][];
@@ -82,10 +83,10 @@ const VerticalGradient = ({ id, stops }: { id: string; stops: Gradient }) => (
 );
 
 const Words = () =>
-  WORDS.map(({ x, width, letters }) => (
-    <text key={x} x={x} textLength={width}>
-      {letters.map(({ char, size, y, rotate }, index) => (
-        <tspan key={index} y={y} rotate={rotate} fontSize={size}>
+  WORDS.map((letters, wordIndex) => (
+    <text key={wordIndex}>
+      {letters.map(({ char, size, x, y, rotate }, index) => (
+        <tspan key={index} x={x} y={y} rotate={rotate} fontSize={size}>
           {char}
         </tspan>
       ))}
